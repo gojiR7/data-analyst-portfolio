@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghazi Rabbani — Arsip Latihan &amp; Tugas Analisis Data</title>
+    <meta name="description" content="Arsip belajar, catatan latihan analisis data, dan tugas kuliah Ghazi Rabbani (mahasiswa Universitas Cendekia Abditama).">
+    <meta property="og:title" content="Ghazi Rabbani — Arsip Latihan & Tugas Analisis Data">
+    <meta property="og:description" content="Catatan latihan analisis data, tugas kuliah, dan eksplorasi belajar di GitHub gojiR7/data-analyst-portfolio.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/gojiR7/data-analyst-portfolio">
+
+    <!-- Google Fonts: Newsreader, IBM Plex Sans, IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. TOKEN DESAIN — KERTAS ARSIP & CETAK EDITORIAL
+           ========================================================= */
+        :root {
+            --bg-paper: #F5F2EB;
+            --bg-hover: #EFECE4;
+            --bg-inset: #ECE8DE;
+            --ink: #1B1B1A;
+            --ink-secondary: #52514E;
+            --ink-muted: #74716B;
+            --rule: #CEC9BE;
+            --accent: #8F3B27; /* Merah bata editorial yang tenang */
+
+            --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+            --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+            --max-width: 960px;
+            --gutter: clamp(1.25rem, 4vw, 2.5rem);
+        }
+
+        /* =========================================================
+           2. RESET & TIPOGRAFI DASAR
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-paper);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-paper);
+            color: var(--ink);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .label-mono {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin: 0 0 0.75rem 0;
+        }
+
+        /* =========================================================
+           3. MASTHEAD / NAVIGASI ATAS
+           ========================================================= */
+        .masthead {
+            border-bottom: 1px solid var(--rule);
+            background-color: var(--bg-paper);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .masthead-inner {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem 2rem;
+            padding-top: 0.9rem;
+            padding-bottom: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.9rem;
+        }
+
+        .brand-name {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .brand-sub {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--ink-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-secondary);
+        }
+
+        .nav-links a {
+            padding-bottom: 2px;
+            border-bottom: 1px solid transparent;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            outline: none;
+        }
+
+        /* =========================================================
+           4. STRUKTUR SECTION UMUM
+           ========================================================= */
+        .section {
+            padding: clamp(2.5rem, 6vw, 4.25rem) 0;
+        }
+
+        .section-bordered {
+            border-top: 1px solid var(--rule);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.6rem, 3vw, 2.15rem);
+            font-weight: 500;
+            line-height: 1.18;
+            letter-spacing: -0.015em;
+            margin: 0 0 0.75rem 0;
+            color: var(--ink);
+        }
+
+        /* =========================================================
+           5. BAGIAN TENTANG (#tentang) — LEAD EDITORIAL
+           ========================================================= */
+        .lead-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4.8vw, 3.1rem);
+            font-weight: 500;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            margin: 0 0 1.5rem 0;
+            max-width: 24ch;
+        }
+
+        .lead-prose {
+            max-width: 66ch;
+            font-size: 1.02rem;
+            line-height: 1.72;
+            color: var(--ink-secondary);
+            margin-bottom: 2.25rem;
+        }
+
+        .lead-prose p {
+            margin: 0 0 1rem 0;
+        }
+
+        .lead-prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Baris Metadata Horizontal */
+        .meta-bar {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .meta-item {
+            padding: 1rem 1rem 1rem 0;
+        }
+
+        .meta-item:not(:first-child) {
+            padding-left: 1rem;
+            border-left: 1px solid var(--rule);
+        }
+
+        .meta-key {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-val {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--ink);
+            word-break: break-word;
+        }
+
+        .meta-val a {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: 1px;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .meta-val a:hover,
+        .meta-val a:focus-visible {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            outline: none;
+        }
+
+        /* =========================================================
+           6. BAGIAN ARSIP LATIHAN & TUGAS (#arsip)
+           ========================================================= */
+        .archive-note {
+            font-size: 0.88rem;
+            font-style: italic;
+            color: var(--ink-muted);
+            max-width: 68ch;
+            margin: 0 0 1.75rem 0;
+            line-height: 1.55;
+        }
+
+        .archive-note code {
+            font-family: var(--font-mono);
+            font-style: normal;
+            font-size: 0.82rem;
+            color: var(--ink-secondary);
+        }
+
+        /* Filter Tab Teks dengan Garis Bawah Aktif */
+        .filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.35rem;
+        }
+
+        .filter-tab {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .filter-tab:hover,
+        .filter-tab:focus-visible {
+            color: var(--ink);
+            outline: none;
+        }
+
+        .filter-tab[aria-pressed="true"] {
+            color: var(--accent);
+            font-weight: 500;
+            border-bottom-color: var(--accent);
+        }
+
+        .filter-count {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--ink-muted);
+        }
+
+        /* Tabel Indeks Bergaris Hairline */
+        .ledger-table {
+            border-top: 1px solid var(--ink);
+        }
+
+        .ledger-header {
+            display: grid;
+            grid-template-columns: 3.25rem 1.9fr 0.95fr 0.95fr 0.75fr;
+            gap: 1rem;
+            padding: 0.65rem 0.25rem;
+            border-bottom: 1px solid var(--rule);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+        }
+
+        .ledger-row {
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .ledger-trigger {
+            width: 100%;
+            text-align: left;
+            display: grid;
+            grid-template-columns: 3.25rem 1.9fr 0.95fr 0.95fr 0.75fr;
+            gap: 1rem;
+            align-items: baseline;
+            padding: 1.05rem 0.25rem;
+            transition: background-color 0.15s ease;
+        }
+
+        .ledger-trigger:hover,
+        .ledger-trigger:focus-visible {
+            background-color: var(--bg-hover);
+            outline: none;
+        }
+
+        .ledger-no {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .ledger-title-text {
+            font-family: var(--font-serif);
+            font-size: 1.12rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .ledger-row.is-open .ledger-title-text {
+            color: var(--accent);
+        }
+
+        .ledger-cat,
+        .ledger-tool,
+        .ledger-status {
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+        }
+
+        .ledger-tool {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+
+        .ledger-status {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--ink-muted);
+        }
+
+        .ledger-indicator {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            color: var(--ink-muted);
+            line-height: 1;
+        }
+
+        .ledger-row.is-open .ledger-indicator {
+            color: var(--accent);
+        }
+
+        /* Konten Baris yang Diperluas */
+        .ledger-detail {
+            display: none;
+            padding: 1.25rem 0.5rem 1.75rem 0.5rem;
+            border-top: 1px dashed var(--rule);
+            background-color: var(--bg-paper);
+        }
+
+        .ledger-row.is-open .ledger-detail {
+            display: block;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 1.75rem 2.25rem;
+            align-items: start;
+        }
+
+        .detail-heading {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            margin: 0 0 0.4rem 0;
+        }
+
+        .detail-copy {
+            font-size: 0.92rem;
+            color: var(--ink);
+            margin: 0 0 1.15rem 0;
+            line-height: 1.6;
+        }
+
+        .detail-steps {
+            margin: 0 0 1.15rem 0;
+            padding-left: 1.15rem;
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+            line-height: 1.55;
+        }
+
+        .detail-steps li {
+            margin-bottom: 0.3rem;
+        }
+
+        .code-panel {
+            background-color: var(--bg-inset);
+            border: 1px solid var(--rule);
+            border-left: 2px solid var(--accent);
+            margin-top: 1rem;
+        }
+
+        .code-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.4rem 0.75rem;
+            border-bottom: 1px solid var(--rule);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--ink-muted);
+        }
+
+        .copy-code-btn {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--ink-secondary);
+            padding: 0.1rem 0.25rem;
+            border-bottom: 1px solid transparent;
+        }
+
+        .copy-code-btn:hover,
+        .copy-code-btn:focus-visible {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            outline: none;
+        }
+
+        .code-panel pre {
+            margin: 0;
+            padding: 0.8rem 0.9rem;
+            overflow-x: auto;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            line-height: 1.55;
+            color: var(--ink);
+        }
+
+        /* Grafik SVG Editorial */
+        .figure-box {
+            margin: 0;
+            padding: 1rem 1.05rem 0.85rem;
+            background-color: var(--bg-inset);
+            border: 1px solid var(--rule);
+        }
+
+        .figure-title {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--ink);
+            margin: 0 0 0.15rem 0;
+        }
+
+        .figure-sub {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--ink-muted);
+            margin: 0 0 0.85rem 0;
+        }
+
+        .figure-source {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--ink-muted);
+            margin: 0.65rem 0 0 0;
+            padding-top: 0.45rem;
+            border-top: 1px solid var(--rule);
+        }
+
+        .detail-footer {
+            margin-top: 1.25rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--rule);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .repo-link {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 2px;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .repo-link:hover,
+        .repo-link:focus-visible {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            outline: none;
+        }
+
+        /* =========================================================
+           7. BAGIAN ALAT & MATERI (#materi)
+           ========================================================= */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-top: 1px solid var(--ink);
+            border-bottom: 1px solid var(--rule);
+            margin-top: 1.5rem;
+        }
+
+        .material-col {
+            padding: 1.35rem 1.5rem 1.5rem 0;
+        }
+
+        .material-col:not(:first-child) {
+            padding-left: 1.5rem;
+            border-left: 1px solid var(--rule);
+        }
+
+        .material-col:last-child {
+            padding-right: 0;
+        }
+
+        .material-col h3 {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin: 0 0 0.55rem 0;
+            color: var(--ink);
+        }
+
+        .material-col p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.62;
+            color: var(--ink-secondary);
+        }
+
+        .materials-note {
+            margin: 0.95rem 0 0 0;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+        }
+
+        /* =========================================================
+           8. BAGIAN KONTAK & KOLOFON (#kontak)
+           ========================================================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem 3rem;
+            align-items: start;
+            margin-top: 1.25rem;
+        }
+
+        .contact-prose {
+            font-size: 0.94rem;
+            line-height: 1.68;
+            color: var(--ink-secondary);
+            max-width: 52ch;
+            margin: 0;
+        }
+
+        .contact-prose code {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--ink);
+        }
+
+        .contact-links {
+            border-top: 1px solid var(--rule);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--rule);
+            font-size: 0.86rem;
+        }
+
+        .contact-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            white-space: nowrap;
+        }
+
+        .contact-value a {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--ink);
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: 1px;
+            word-break: break-all;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .contact-value a:hover,
+        .contact-value a:focus-visible {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            outline: none;
+        }
+
+        .colophon {
+            padding: 1.5rem 0 2.75rem;
+            border-top: 1px solid var(--rule);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+        }
+
+        /* =========================================================
+           9. RESPONSIF (<720px)
+           ========================================================= */
+        @media (max-width: 720px) {
+            .meta-bar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .meta-item {
+                padding: 0.85rem 0.75rem 0.85rem 0;
+            }
+
+            .meta-item:nth-child(odd) {
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .meta-item:nth-child(even) {
+                padding-left: 0.85rem;
+                border-left: 1px solid var(--rule);
+            }
+
+            .meta-item:nth-child(1),
+            .meta-item:nth-child(2) {
+                border-bottom: 1px solid var(--rule);
+            }
+
+            .ledger-header {
+                display: none;
+            }
+
+            .ledger-trigger {
+                grid-template-columns: 2.5rem 1fr auto;
+                grid-template-areas:
+                    "no title ind"
+                    "no meta meta";
+                gap: 0.35rem 0.65rem;
+                padding: 1rem 0.15rem;
+            }
+
+            .ledger-no {
+                grid-area: no;
+            }
+
+            .ledger-title-text {
+                grid-area: title;
+            }
+
+            .ledger-mobile-meta {
+                grid-area: meta;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.25rem 0.85rem;
+                font-size: 0.76rem;
+                color: var(--ink-muted);
+                font-family: var(--font-mono);
+            }
+
+            .ledger-cat,
+            .ledger-tool,
+            .ledger-status-text {
+                display: inline;
+            }
+
+            .ledger-status {
+                grid-area: ind;
+                justify-content: flex-end;
+            }
+
+            .detail-grid,
+            .materials-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .material-col {
+                padding: 1.15rem 0 !important;
+                border-left: none !important;
+            }
+
+            .material-col:not(:last-child) {
+                border-bottom: 1px solid var(--rule);
+            }
+
+            .contact-item {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         MASTHEAD / NAVIGASI ATAS
+         ========================================================= -->
+    <header class="masthead">
+        <div class="container masthead-inner">
+            <div class="brand-group">
+                <a href="#tentang" id="masthead-name" class="brand-name">Ghazi Rabbani</a>
+                <span id="masthead-sub" class="brand-sub">gojiR7 / data-analyst-portfolio</span>
+            </div>
+            <nav class="nav-links" aria-label="Navigasi halaman">
+                <a href="#tentang">Tentang</a>
+                <a href="#arsip">Arsip Latihan</a>
+                <a href="#materi">Alat &amp; Materi</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             BAGIAN 1: TENTANG (#tentang)
+             ========================================================= -->
+        <section id="tentang" class="section">
+            <div class="container">
+                <p id="about-kicker" class="label-mono">TENTANG / ARSIP BELAJAR</p>
+                <h1 id="about-title" class="lead-title">Catatan latihan analisis data, tugas kuliah, dan eksplorasi belajar.</h1>
+                <div id="about-paragraphs" class="lead-prose">
+                    <p>Saya Ghazi Rabbani, mahasiswa Universitas Cendekia Abditama. Halaman ini adalah ruang arsip sederhana untuk mengumpulkan hasil latihan analisis data, pengerjaan tugas kuliah, dan eksperimen kecil menggunakan dataset latihan.</p>
+                    <p>Seluruh entri di sini dibuat sebagai bahan belajar dan dokumentasi tugas—bukan proyek komersial atau portofolio kerja profesional. Kode, kueri, dan catatan grafik disimpan terbuka di GitHub agar mudah ditinjau ulang maupun dikembangkan seiring bertambahnya materi.</p>
+                </div>
+
+                <!-- Baris Metadata Horizontal -->
+                <div id="meta-bar" class="meta-bar"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             BAGIAN 2: ARSIP LATIHAN & TUGAS (#arsip)
+             ========================================================= -->
+        <section id="arsip" class="section section-bordered">
+            <div class="container">
+                <p class="label-mono">ARSIP / TUGAS &amp; LATIHAN</p>
+                <h2 class="section-title">Daftar Pengerjaan</h2>
+                <p class="archive-note">
+                    Empat entri di bawah adalah contoh struktur arsip latihan dan tugas. Seluruh judul, ringkasan, kode, serta data grafik bisa diganti langsung melalui objek <code>PORTFOLIO_DATA</code> di bagian atas <code>&lt;script&gt;</code> pada file <code>index.html</code>.
+                </p>
+
+                <div class="filter-row">
+                    <div id="filter-tabs" class="filter-tabs" role="toolbar" aria-label="Filter kategori latihan"></div>
+                    <span id="filter-count" class="filter-count tabular">4 entri</span>
+                </div>
+
+                <div class="ledger-table">
+                    <div class="ledger-header" aria-hidden="true">
+                        <span>No.</span>
+                        <span>Judul Latihan / Tugas</span>
+                        <span>Kategori</span>
+                        <span>Alat</span>
+                        <span>Keterangan</span>
+                    </div>
+                    <div id="ledger-body"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             BAGIAN 3: ALAT & MATERI (#materi)
+             ========================================================= -->
+        <section id="materi" class="section section-bordered">
+            <div class="container">
+                <p class="label-mono">ALAT &amp; MATERI</p>
+                <h2 class="section-title">Topik yang Sedang Dipraktikkan</h2>
+                <div id="materials-grid" class="materials-grid"></div>
+                <p class="materials-note">
+                    Daftar ini menggambarkan topik latihan dan materi kuliah yang sedang dipelajari serta dipraktikkan.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             BAGIAN 4: KONTAK (#kontak)
+             ========================================================= -->
+        <section id="kontak" class="section section-bordered">
+            <div class="container">
+                <p class="label-mono">KONTAK &amp; TAUTAN</p>
+                <h2 class="section-title">Repositori &amp; Catatan</h2>
+                <div class="contact-grid">
+                    <p id="contact-note" class="contact-prose">
+                        File mentah, catatan tugas, atau perubahan terbaru dapat diakses langsung di repositori GitHub <code>gojiR7/data-analyst-portfolio</code>.
+                    </p>
+                    <div id="contact-links" class="contact-links"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         KOLOFON
+         ========================================================= -->
+    <footer class="colophon">
+        <div class="container">
+            <span id="colophon-text">Ghazi Rabbani · Universitas Cendekia Abditama · Arsip latihan &amp; tugas · Di-hosting via GitHub Pages</span>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         KONFIGURASI DATA & INTERAKSI
+         (Sunting objek PORTFOLIO_DATA di bawah ini sesuai kebutuhan)
+         ========================================================= -->
+    <script>
+        /**
+         * PANDUAN EDIT CEPAT:
+         * - profile  : Ubah nama, handle, judul utama, dan paragraf Tentang.
+         * - meta     : Baris informasi singkat 4 kolom di bawah paragraf Tentang.
+         * - projects : Daftar latihan/tugas. Tambah, hapus, atau ganti judul, kode, dan data grafik.
+         * - skills   : 3 kolom ringkasan Alat & Materi yang sedang dipelajari.
+         * - contact  : Isi `email` atau `linkedin` jika ingin menampilkannya.
+         *              Jika dibiarkan "" (kosong), baris tersebut otomatis disembunyikan.
+         */
+        const PORTFOLIO_DATA = {
+            profile: {
+                name: "Ghazi Rabbani",
+                handleRepo: "gojiR7 / data-analyst-portfolio",
+                kicker: "TENTANG / ARSIP BELAJAR",
+                headline: "Catatan latihan analisis data, tugas kuliah, dan eksplorasi belajar.",
+                paragraphs: [
+                    "Saya Ghazi Rabbani, mahasiswa Universitas Cendekia Abditama. Halaman ini adalah ruang arsip sederhana untuk mengumpulkan hasil latihan analisis data, pengerjaan tugas kuliah, dan eksperimen kecil menggunakan dataset latihan.",
+                    "Seluruh entri di sini dibuat sebagai bahan belajar dan dokumentasi tugas—bukan proyek komersial atau portofolio kerja profesional. Kode, kueri, dan catatan grafik disimpan terbuka di GitHub agar mudah ditinjau ulang maupun dikembangkan seiring bertambahnya materi."
+                ],
+                colophon: "Ghazi Rabbani · Universitas Cendekia Abditama · Arsip latihan & tugas · Di-hosting via GitHub Pages"
+            },
+
+            meta: [
+                { key: "Nama", value: "Ghazi Rabbani", url: "" },
+                { key: "Afiliasi", value: "Universitas Cendekia Abditama", url: "" },
+                { key: "Fokus", value: "Latihan & tugas analisis data", url: "" },
+                { key: "Repositori", value: "github.com/gojiR7/data-analyst-portfolio", url: "https://github.com/gojiR7/data-analyst-portfolio" }
+            ],
+
+            categories: [
+                "Semua",
+                "Tugas Kuliah",
+                "Latihan SQL",
+                "Eksplorasi Python",
+                "Spreadsheet"
+            ],
+
+            projects: [
+                {
+                    id: "01",
+                    title: "Pembersihan & Ringkasan Data Penjualan",
+                    category: "Tugas Kuliah",
+                    tools: "SQL, Spreadsheet",
+                    note: "Contoh arsip",
+                    goal: "Membersihkan data transaksi latihan yang memiliki nilai kosong dan baris ganda, lalu menghitung total penjualan per kategori produk.",
+                    steps: [
+                        "Memeriksa baris duplikat berdasarkan nomor transaksi dan tanggal.",
+                        "Mengganti nilai kategori yang kosong menggunakan COALESCE agar tidak terlewat saat pengelompokan.",
+                        "Menyaring kategori dengan volume transaksi tertentu menggunakan HAVING."
+                    ],
+                    finding: "Setelah duplikat dihapus dan label kosong dirapikan, total ringkasan kategori menjadi konsisten antara hasil kueri SQL dan tabel pivot di spreadsheet.",
+                    codeLang: "SQL",
+                    code: `SELECT
+  COALESCE(kategori, 'Tidak Tercatat') AS kategori_bersih,
+  COUNT(DISTINCT id_transaksi) AS jumlah_transaksi,
+  SUM(nominal) AS total_penjualan
+FROM latihan_penjualan
+WHERE tanggal IS NOT NULL
+GROUP BY 1
+HAVING COUNT(DISTINCT id_transaksi) >= 10
+ORDER BY total_penjualan DESC;`,
+                    chartTitle: "Total Penjualan per Kategori (Juta Rp)",
+                    chartSub: "Ringkasan hasil kueri setelah pembersihan",
+                    chartType: "bar-vertical",
+                    chartData: [
+                        { label: "Alat Tulis", value: 18.4, display: "18,4", highlight: true },
+                        { label: "Buku", value: 14.2, display: "14,2", highlight: false },
+                        { label: "Aksesoris", value: 9.8, display: "9,8", highlight: false },
+                        { label: "Lainnya", value: 5.1, display: "5,1", highlight: false }
+                    ],
+                    repoUrl: "https://github.com/gojiR7/data-analyst-portfolio"
+                },
+                {
+                    id: "02",
+                    title: "Rekap Nilai & Distribusi Kehadiran Kelas",
+                    category: "Latihan SQL",
+                    tools: "SQLite",
+                    note: "Contoh arsip",
+                    goal: "Mengelompokkan rentang nilai ujian dan menghitung rata-rata kehadiran mahasiswa dari tabel rekap kelas latihan.",
+                    steps: [
+                        "Menggunakan ekspresi CASE WHEN untuk memetakan skor angka ke kategori huruf (A, B, C, D).",
+                        "Menghitung jumlah mahasiswa dan rata-rata persentase kehadiran pada tiap kelompok nilai.",
+                        "Mengurutkan hasil dari kategori nilai tertinggi untuk melihat pola distribusi."
+                    ],
+                    finding: "Pada dataset latihan ini, kelompok nilai A dan B memiliki rata-rata kehadiran di atas 88%, sedangkan kelompok D cenderung memiliki catatan absensi lebih banyak.",
+                    codeLang: "SQL (SQLite)",
+                    code: `SELECT
+  CASE
+    WHEN nilai >= 85 THEN 'A'
+    WHEN nilai >= 75 THEN 'B'
+    WHEN nilai >= 65 THEN 'C'
+    ELSE 'D'
+  END AS grade,
+  COUNT(*) AS jumlah_mhs,
+  ROUND(AVG(persen_hadir), 1) AS rata_hadir
+FROM latihan_nilai_kelas
+GROUP BY 1
+ORDER BY 1;`,
+                    chartTitle: "Rata-rata Kehadiran per Kelompok Nilai (%)",
+                    chartSub: "Agregasi dari tabel latihan_nilai_kelas",
+                    chartType: "line",
+                    chartData: [
+                        { label: "A", value: 93.2, highlight: true },
+                        { label: "B", value: 88.5, highlight: false },
+                        { label: "C", value: 79.0, highlight: false },
+                        { label: "D", value: 64.8, highlight: false }
+                    ],
+                    repoUrl: "https://github.com/gojiR7/data-analyst-portfolio"
+                },
+                {
+                    id: "03",
+                    title: "Statistik Deskriptif CSV dengan Pandas",
+                    category: "Eksplorasi Python",
+                    tools: "Python, Pandas",
+                    note: "Contoh arsip",
+                    goal: "Melakukan pemeriksaan awal pada file CSV latihan: membaca tipe data, mengecek nilai kosong (missing value), dan menghitung rata-rata per kelompok.",
+                    steps: [
+                        "Memuat dataset menggunakan pandas.read_csv() dan memeriksa ringkasan df.info().",
+                        "Menghapus baris yang tidak memiliki nilai pada kolom kunci dengan dropna().",
+                        "Mengelompokkan data menggunakan groupby() untuk membandingkan median dan rata-rata."
+                    ],
+                    finding: "Satu kelompok memiliki beberapa nilai ekstrem yang membuat rata-rata lebih tinggi dari median, sehingga nilai tengah lebih aman dipakai sebagai gambaran umum.",
+                    codeLang: "Python",
+                    code: `import pandas as pd
+
+df = pd.read_csv("dataset_latihan.csv")
+print(df.isna().sum())
+
+df_clean = df.dropna(subset=["kategori", "durasi_menit"])
+ringkasan = (
+    df_clean.groupby("kategori")["durasi_menit"]
+    .agg(["count", "mean", "median"])
+    .round(1)
+)
+print(ringkasan)`,
+                    chartTitle: "Rata-rata Durasi per Kelompok (Menit)",
+                    chartSub: "Hasil agregasi Pandas pada dataset latihan",
+                    chartType: "dot-bar",
+                    chartData: [
+                        { label: "Kelompok A", value: 42.5, display: "42,5", highlight: true },
+                        { label: "Kelompok B", value: 36.0, display: "36,0", highlight: false },
+                        { label: "Kelompok C", value: 28.4, display: "28,4", highlight: false },
+                        { label: "Kelompok D", value: 19.2, display: "19,2", highlight: false }
+                    ],
+                    repoUrl: "https://github.com/gojiR7/data-analyst-portfolio"
+                },
+                {
+                    id: "04",
+                    title: "Ringkasan Pengeluaran Bulanan Sederhana",
+                    category: "Spreadsheet",
+                    tools: "Excel, Google Sheets",
+                    note: "Contoh arsip",
+                    goal: "Melatih penggunaan pivot table serta rumus SUMIFS dan AVERAGEIFS untuk merangkum catatan pengeluaran bulanan fiktif.",
+                    steps: [
+                        "Menyusun tabel pencatatan rapi dengan kolom Tanggal, Kategori, Keterangan, dan Nominal.",
+                        "Membuat tabel ringkasan otomatis per bulan dan kategori menggunakan rumus SUMIFS.",
+                        "Menambahkan grafik garis sederhana untuk membandingkan total pengeluaran selama enam bulan."
+                    ],
+                    finding: "Pemisahan kolom tanggal menjadi format standar memudahkan penyusunan pivot table tanpa perlu menyunting ulang data mentah setiap akhir bulan.",
+                    codeLang: "Rumus Spreadsheet",
+                    code: `=SUMIFS(D2:D120, B2:B120, "Makan", A2:A120, ">=2026-01-01", A2:A120, "<=2026-01-31")
+
+=AVERAGEIFS(D2:D120, B2:B120, "Transport", A2:A120, ">=2026-01-01", A2:A120, "<=2026-01-31")`,
+                    chartTitle: "Total Pengeluaran Bulanan (Ribu Rp)",
+                    chartSub: "Catatan fiktif latihan · 6 bulan",
+                    chartType: "line",
+                    chartData: [
+                        { label: "Jan", value: 820, highlight: false },
+                        { label: "Feb", value: 760, highlight: false },
+                        { label: "Mar", value: 910, highlight: true },
+                        { label: "Apr", value: 790, highlight: false },
+                        { label: "Mei", value: 840, highlight: false },
+                        { label: "Jun", value: 775, highlight: false }
+                    ],
+                    repoUrl: "https://github.com/gojiR7/data-analyst-portfolio"
+                }
+            ],
+
+            skills: [
+                {
+                    title: "Kueri & Basis Data",
+                    description: "Dasar SQL: SELECT, WHERE, JOIN, GROUP BY, agregasi, dan latihan pembersihan data duplikat atau kosong."
+                },
+                {
+                    title: "Skrip & Eksplorasi",
+                    description: "Python dasar dengan Pandas untuk membaca file CSV, menyaring baris, dan menghitung statistik deskriptif."
+                },
+                {
+                    title: "Spreadsheet & Catatan",
+                    description: "Fungsi rumus (SUMIFS, INDEX/MATCH atau XLOOKUP), pivot table, grafik sederhana yang rapi, dan dokumentasi di Markdown/GitHub."
+                }
+            ],
+
+            contact: {
+                githubProfile: "https://github.com/gojiR7",
+                githubProfileLabel: "github.com/gojiR7",
+                repoUrl: "https://github.com/gojiR7/data-analyst-portfolio",
+                repoLabel: "data-analyst-portfolio",
+                // Isi email atau linkedin di bawah jika ingin menampilkannya di web:
+                email: "",
+                linkedin: ""
+            }
+        };
+
+        /* =========================================================
+           UTILITAS & PEMBUAT GRAFIK SVG EDITORIAL (EDWARD TUFTE)
+           ========================================================= */
+        function esc(str) {
+            return String(str).replace(/[&<>"']/g, ch => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[ch]);
+        }
+
+        function renderChartSVG(project) {
+            const ink = "#1B1B1A";
+            const accent = "#8F3B27";
+            const rule = "#CEC9BE";
+            const muted = "#52514E";
+
+            if (project.chartType === "bar-vertical") {
+                const maxV = Math.max(...project.chartData.map(d => d.value));
+                const chartW = 320;
+                const baseLine = 108;
+                const topPad = 24;
+                const maxBarH = baseLine - topPad;
+                const slotW = chartW / project.chartData.length;
+                const barW = 34;
+
+                const bars = project.chartData.map((d, i) => {
+                    const cx = slotW * i + slotW / 2;
+                    const x = cx - barW / 2;
+                    const h = Math.max(4, (d.value / maxV) * maxBarH);
+                    const y = baseLine - h;
+                    const fill = d.highlight ? accent : ink;
+                    return `
+                        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" fill="${fill}" />
+                        <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="${fill}">${esc(d.display)}</text>
+                        <text x="${cx.toFixed(1)}" y="${baseLine + 16}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="${muted}">${esc(d.label)}</text>
+                    `;
+                }).join("");
+
+                return `
+                    <svg viewBox="0 0 ${chartW} 134" width="100%" role="img" aria-label="${esc(project.chartTitle)}">
+                        <line x1="10" y1="${baseLine}" x2="${chartW - 10}" y2="${baseLine}" stroke="${ink}" stroke-width="1" />
+                        ${bars}
+                    </svg>
+                `;
+            }
+
+            if (project.chartType === "dot-bar") {
+                const maxV = Math.max(...project.chartData.map(d => d.value));
+                const rowH = 30;
+                const height = project.chartData.length * rowH + 14;
+                const xStart = 92;
+                const xEnd = 276;
+
+                const rows = project.chartData.map((d, i) => {
+                    const y = i * rowH + 18;
+                    const xPos = xStart + (d.value / maxV) * (xEnd - xStart);
+                    const color = d.highlight ? accent : ink;
+                    return `
+                        <line x1="${xStart}" y1="${y}" x2="${xEnd}" y2="${y}" stroke="${rule}" stroke-width="1" />
+                        <line x1="${xStart}" y1="${y}" x2="${xPos.toFixed(1)}" y2="${y}" stroke="${color}" stroke-width="2" />
+                        <circle cx="${xPos.toFixed(1)}" cy="${y}" r="3.5" fill="${color}" />
+                        <text x="0" y="${y + 4}" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="${ink}">${esc(d.label)}</text>
+                        <text x="${(xEnd + 10).toFixed(1)}" y="${y + 4}" font-family="IBM Plex Mono, monospace" font-size="10" fill="${color}">${esc(d.display)}</text>
+                    `;
+                }).join("");
+
+                return `
+                    <svg viewBox="0 0 326 ${height}" width="100%" role="img" aria-label="${esc(project.chartTitle)}">
+                        <line x1="${xStart}" y1="6" x2="${xStart}" y2="${height - 8}" stroke="${ink}" stroke-width="1" />
+                        ${rows}
+                    </svg>
+                `;
+            }
+
+            if (project.chartType === "line") {
+                const values = project.chartData.map(d => d.value);
+                const minV = Math.min(...values);
+                const maxV = Math.max(...values);
+                const span = Math.max(1, maxV - minV);
+                const left = 26;
+                const right = 294;
+                const top = 26;
+                const bottom = 104;
+                const stepX = (right - left) / Math.max(1, project.chartData.length - 1);
+
+                const pts = project.chartData.map((d, i) => {
+                    const px = left + i * stepX;
+                    const py = bottom - ((d.value - (minV - span * 0.2)) / (span * 1.35)) * (bottom - top);
+                    return { ...d, px, py };
+                });
+
+                const polyline = pts.map(p => `${p.px.toFixed(1)},${p.py.toFixed(1)}`).join(" ");
+                const dots = pts.map(p => {
+                    const fill = p.highlight ? accent : ink;
+                    const display = String(p.value).replace(".", ",");
+                    return `
+                        <circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="${p.highlight ? 3.8 : 2.8}" fill="${fill}" />
+                        <text x="${p.px.toFixed(1)}" y="${(p.py - 9).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="${fill}">${esc(display)}</text>
+                        <text x="${p.px.toFixed(1)}" y="${bottom + 18}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="${muted}">${esc(p.label)}</text>
+                    `;
+                }).join("");
+
+                return `
+                    <svg viewBox="0 0 320 132" width="100%" role="img" aria-label="${esc(project.chartTitle)}">
+                        <line x1="${left - 10}" y1="${bottom}" x2="${right + 10}" y2="${bottom}" stroke="${ink}" stroke-width="1" />
+                        <polyline fill="none" stroke="${ink}" stroke-width="1.5" points="${polyline}" />
+                        ${dots}
+                    </svg>
+                `;
+            }
+
+            return "";
+        }
+
+        /* =========================================================
+           RENDER KONTEN DARI PORTFOLIO_DATA
+           ========================================================= */
+        function renderHeaderAndAbout() {
+            const p = PORTFOLIO_DATA.profile;
+            document.getElementById("masthead-name").textContent = p.name;
+            document.getElementById("masthead-sub").textContent = p.handleRepo;
+            document.getElementById("about-kicker").textContent = p.kicker;
+            document.getElementById("about-title").textContent = p.headline;
+            document.getElementById("about-paragraphs").innerHTML =
+                p.paragraphs.map(text => `<p>${esc(text)}</p>`).join("");
+            document.getElementById("colophon-text").textContent = p.colophon;
+
+            document.getElementById("meta-bar").innerHTML = PORTFOLIO_DATA.meta.map(item => {
+                const valueHtml = item.url
+                    ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.value)}</a>`
+                    : esc(item.value);
+                return `
+                    <div class="meta-item">
+                        <span class="meta-key">${esc(item.key)}</span>
+                        <span class="meta-val">${valueHtml}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        let currentCategory = "Semua";
+        let openProjectId = null;
+
+        function renderFilterTabs() {
+            const tabsEl = document.getElementById("filter-tabs");
+            tabsEl.innerHTML = PORTFOLIO_DATA.categories.map(cat => `
+                <button type="button" class="filter-tab" data-category="${esc(cat)}" aria-pressed="${cat === currentCategory}">
+                    ${esc(cat)}
+                </button>
+            `).join("");
+
+            tabsEl.querySelectorAll(".filter-tab").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentCategory = btn.dataset.category;
+                    openProjectId = null;
+                    renderFilterTabs();
+                    renderLedger();
+                });
+            });
+        }
+
+        function copyTextFallback(text, btn) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                btn.textContent = "Tersalin";
+            } catch (e) {
+                btn.textContent = "Gagal";
+            }
+            document.body.removeChild(ta);
+            setTimeout(() => { btn.textContent = "Salin"; }, 1800);
+        }
+
+        function renderLedger() {
+            const filtered = currentCategory === "Semua"
+                ? PORTFOLIO_DATA.projects
+                : PORTFOLIO_DATA.projects.filter(p => p.category === currentCategory);
+
+            document.getElementById("filter-count").textContent = `${filtered.length} entri`;
+
+            const bodyEl = document.getElementById("ledger-body");
+            bodyEl.innerHTML = filtered.map(proj => {
+                const isOpen = openProjectId === proj.id;
+                const stepsHtml = proj.steps.map(s => `<li>${esc(s)}</li>`).join("");
+
+                return `
+                    <article class="ledger-row ${isOpen ? "is-open" : ""}" data-id="${esc(proj.id)}">
+                        <button type="button" class="ledger-trigger" aria-expanded="${isOpen}" aria-controls="panel-${esc(proj.id)}">
+                            <span class="ledger-no tabular">${esc(proj.id)}</span>
+                            <span class="ledger-title-text">${esc(proj.title)}</span>
+                            <span class="ledger-cat ledger-mobile-meta">${esc(proj.category)}</span>
+                            <span class="ledger-tool ledger-mobile-meta">${esc(proj.tools)}</span>
+                            <span class="ledger-status">
+                                <span class="ledger-status-text">${esc(proj.note)}</span>
+                                <span class="ledger-indicator" aria-hidden="true">${isOpen ? "−" : "+"}</span>
+                            </span>
+                        </button>
+
+                        <div id="panel-${esc(proj.id)}" class="ledger-detail" role="region" aria-label="Rincian ${esc(proj.title)}">
+                            <div class="detail-grid">
+                                <div>
+                                    <p class="detail-heading">Tujuan / Soal Latihan</p>
+                                    <p class="detail-copy">${esc(proj.goal)}</p>
+
+                                    <p class="detail-heading">Langkah Pengerjaan</p>
+                                    <ol class="detail-steps">${stepsHtml}</ol>
+
+                                    <p class="detail-heading">Catatan Belajar</p>
+                                    <p class="detail-copy" style="margin-bottom:0;">${esc(proj.finding)}</p>
+
+                                    <div class="code-panel">
+                                        <div class="code-panel-head">
+                                            <span>${esc(proj.codeLang)}</span>
+                                            <button type="button" class="copy-code-btn" data-code="${esc(proj.code)}">Salin</button>
+                                        </div>
+                                        <pre><code>${esc(proj.code)}</code></pre>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <figure class="figure-box">
+                                        <figcaption>
+                                            <p class="figure-title">${esc(proj.chartTitle)}</p>
+                                            <p class="figure-sub">${esc(proj.chartSub)}</p>
+                                        </figcaption>
+                                        ${renderChartSVG(proj)}
+                                        <p class="figure-source">Data ilustrasi latihan</p>
+                                    </figure>
+                                </div>
+                            </div>
+
+                            <div class="detail-footer">
+                                <a href="${esc(proj.repoUrl)}" target="_blank" rel="noopener noreferrer" class="repo-link">
+                                    Buka repositori GitHub &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            bodyEl.querySelectorAll(".ledger-trigger").forEach(trigger => {
+                trigger.addEventListener("click", () => {
+                    const row = trigger.closest(".ledger-row");
+                    const id = row.dataset.id;
+                    openProjectId = (openProjectId === id) ? null : id;
+                    renderLedger();
+                });
+            });
+
+            bodyEl.querySelectorAll(".copy-code-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    copyTextFallback(btn.dataset.code, btn);
+                });
+            });
+        }
+
+        function renderMaterials() {
+            document.getElementById("materials-grid").innerHTML = PORTFOLIO_DATA.skills.map(item => `
+                <div class="material-col">
+                    <h3>${esc(item.title)}</h3>
+                    <p>${esc(item.description)}</p>
+                </div>
+            `).join("");
+        }
+
+        function renderContacts() {
+            const c = PORTFOLIO_DATA.contact;
+            const items = [
+                { label: "GitHub Profil", text: c.githubProfileLabel, url: c.githubProfile, external: true },
+                { label: "Repositori", text: c.repoLabel, url: c.repoUrl, external: true }
+            ];
+
+            if (c.email && c.email.trim() !== "") {
+                items.push({ label: "Email", text: c.email.trim(), url: `mailto:${c.email.trim()}`, external: false });
+            }
+
+            if (c.linkedin && c.linkedin.trim() !== "") {
+                const cleanLabel = c.linkedin.trim().replace(/^https?:\/\//, "");
+                items.push({ label: "LinkedIn", text: cleanLabel, url: c.linkedin.trim(), external: true });
+            }
+
+            document.getElementById("contact-links").innerHTML = items.map(item => `
+                <div class="contact-item">
+                    <span class="contact-label">${esc(item.label)}</span>
+                    <span class="contact-value">
+                        <a href="${esc(item.url)}" ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+                            ${esc(item.text)}
+                        </a>
+                    </span>
+                </div>
+            `).join("");
+        }
+
+        /* Inisialisasi Halaman */
+        renderHeaderAndAbout();
+        renderFilterTabs();
+        renderLedger();
+        renderMaterials();
+        renderContacts();
+    </script>
+</body>
+</html>
